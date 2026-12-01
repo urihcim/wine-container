@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/urihcim/wine-container/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump debian from trixie-20261104-slim to trixie-20261123-slim ([#48](https://github.com/urihcim/wine-container/issues/48)) ([a80c2ae](https://github.com/urihcim/wine-container/commit/a80c2ae58d9e9a34b258d55f27c798b97c0df542))
+
 ## [1.1.0](https://github.com/urihcim/wine-container/compare/v1.0.4...v1.1.0) (2026-11-14)
 
 
