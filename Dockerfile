@@ -1,6 +1,6 @@
 ARG HANGOVER_VERSION=11.16
 
-FROM debian:trixie-20261104-slim AS base
+FROM debian:trixie-20261123-slim AS base
 
 RUN DEBIAN_FRONTEND="noninteractive" \
     && apt-get update \
