@@ -37,7 +37,14 @@ jobs:
         id: release
         run: |
           current="$(sed -n 's/^ARG HANGOVER_VERSION=//p' Dockerfile)"
-          release="$(gh api "repos/${UPSTREAM}/releases/latest")"
+          # Upstream sometimes publishes release candidates (e.g.
+          # hangover-12.0-rc3) as regular releases, so releases/latest
+          # cannot be trusted. Take the highest stable version instead.
+          release="$(gh api "repos/${UPSTREAM}/releases?per_page=100" --jq '
+            [.[] | select((.draft or .prerelease) | not)
+                 | select(.tag_name | test("^hangover-[0-9]+(\\.[0-9]+)*$"))]
+            | max_by(.tag_name | ltrimstr("hangover-") | split(".") | map(tonumber))
+            // {}')"
           latest="$(jq -r '.tag_name' <<<"${release}")"
           latest="${latest#hangover-}"
           published="$(jq -r '.published_at' <<<"${release}")"
